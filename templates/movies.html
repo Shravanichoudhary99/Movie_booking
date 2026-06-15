@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Movies</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=3">
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome, {{ name }} </h2>
+    <div class="movie-grid">
+      {% for m in movies %}
+      <div class="movie-card">
+        {% if m[1] == 'Pushpa 2' %}
+          <img src="{{ url_for('static', filename='pushpa.jpg') }}" class="poster">
+        {% elif m[1] == 'Inception' %}
+          <img src="{{ url_for('static', filename='inception.jpg') }}" class="poster">
+        {% endif %}
+        <div class="movie-info">
+          <b>{{ m[1] }}</b><br>
+          <span>{{ m[2] }} - {{ m[3] }} min</span>
+        </div>
+        <a href="/showtimes/{{ m[0] }}">
+          <button>Book Tickets</button>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

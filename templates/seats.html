@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Select Seat</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h2>{{ movie[0] }}</h2>
+      <form action="/book" method="POST">
+        <label>Showtime:</label>
+        <select name="show_id">
+          {% for s in shows %}
+            <option value="{{ s[0] }}">{{ s[2] }}</option>
+          {% endfor %}
+        </select>
+        <br><br>
+        <label>Seat Number (1-50):</label>
+        <input type="number" name="seat" min="1" max="50" required>
+        <br><br>
+        <button>Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
